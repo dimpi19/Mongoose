@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="/insertData" , method="post">
+        <input type="text" name="title" placeholder="Enter Title">
+        <input type="text" name="author" placeholder="Enter Authot name">
+        <input type="number" name="price" placeholder="Enter price">
+        <input type="submit">
+    </form>
+
+    <table border="1">
+        <tr>
+            <th>Title</th>
+            <th>Author Name</th>
+            <th>Price</th>
+        </tr>
+        <% user1.map((el, i)=> { %>
+            <tr>
+                <td>
+                    <%= el.title %>
+                </td>
+                <td>
+                    <%= el.author %>
+                </td>
+                <td>
+                    <%= el.price %>
+                </td>
+                <td>
+                    <a href="/delete?id=<%= el._id %>">Delete</a>
+                </td>
+                <td>
+                    <a href="/edit?id=<%= el._id %>">edit</a>
+                </td>
+            </tr>
+            <% }) %>
+    </table>
+</body>
+
+</html>
